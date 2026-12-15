@@ -1,4 +1,4 @@
-name: Car Test Report (VAG Scope vs VCDS)
+name: "[EN] Car Test Report (VAG Scope vs VCDS)"
 description: One issue per car tested, with the VAG Scope .zip log and screenshots.
 title: "[Car Report] "
 labels: ["tester-report"]

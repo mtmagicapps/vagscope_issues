@@ -1,0 +1,61 @@
+name: "[FR] Rapport de test voiture (VAG Scope vs VCDS)"
+description: Un ticket par voiture testée, avec le journal .zip VAG Scope et les captures d'écran.
+title: "[Rapport Voiture] "
+labels: ["tester-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Règles (1 ticket par voiture) :**
+        - **Adaptateur :** vGate ou ELM327 / ELM329 de qualité uniquement (pas de clone bas de gamme).
+        - **VCDS :** copie VCDS sous licence requise pour comparer les résultats.
+        - **Fichiers :** joindre le journal complet VAG Scope (`.zip`) + 1 capture par problème (avec l'équivalent VCDS si applicable).
+
+  - type: input
+    id: vehicle
+    attributes:
+      label: Voiture (Marque, Modèle, Année, Châssis, Moteur/Boîte)
+      placeholder: "ex. VW Golf 7 2.0 TDI (5G, 2016, DSG)"
+    validations:
+      required: true
+
+  - type: input
+    id: adapter
+    attributes:
+      label: Adaptateur OBD
+      placeholder: "ex. vGate vLinker MC+ / vLinker FS BT"
+    validations:
+      required: true
+
+  - type: textarea
+    id: findings
+    attributes:
+      label: Résumé vs VCDS
+      placeholder: |
+        - Ce qui a fonctionné :
+        - Problèmes / écarts constatés vs VCDS :
+    validations:
+      required: true
+
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Journal complet VAG Scope (.zip) et captures d'écran
+      description: "Glissez-déposez : (1) le journal complet .zip depuis Journal de protocole -> Partager -> Journal complet (zip), et (2) 1 capture par problème (+ équivalent VCDS si applicable)."
+      placeholder: "Déposez ici votre fichier .zip et vos captures d'écran."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Vérifications obligatoires
+      options:
+        - label: J'ai utilisé un adaptateur vGate ou un ELM327 / ELM329 de qualité (pas de clone pas cher).
+          required: true
+        - label: J'ai comparé les résultats avec une copie VCDS sous licence sur la même voiture.
+          required: true
+        - label: J'ai joint le journal complet VAG Scope (.zip).
+          required: true
+        - label: J'ai joint 1 capture d'écran par problème (+ l'équivalent VCDS si applicable).
+          required: true

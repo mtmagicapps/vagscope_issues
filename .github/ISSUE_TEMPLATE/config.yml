@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: VAG Scope Website & Compatible Models
+    url: https://mtmagicapps.github.io/vag-scope/models/
+    about: Check supported VW, Audi, Seat, Škoda and Cupra models and protocols.
+  - name: Recommended OBD Adapters
+    url: https://mtmagicapps.github.io/vag-scope/guides/best-elm327-adapter-vw-audi/
+    about: See which Bluetooth ELM327 / vGate adapters are supported (no cheap clones).

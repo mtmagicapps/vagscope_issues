@@ -1,99 +1,61 @@
 name: Car Test Report (VAG Scope vs VCDS)
-description: Submit one test report per car tested, with the full VAG Scope session log (.zip) and screenshots.
+description: One issue per car tested, with the VAG Scope .zip log and screenshots.
 title: "[Car Report] "
 labels: ["tester-report"]
 body:
   - type: markdown
     attributes:
       value: |
-        ### Tester Report Rules (Required)
-        Please submit **one issue per car tested**. Reports missing required logs, screenshots, or supported hardware will be closed:
-        1. **Adapter:** Must use a **vGate** (`vLinker MC+`, `vLinker FS BT`, `vLinker MS BT`, `iCar Pro 2S`) or high-quality **ELM327 / ELM329** adapter. Cheap clones are rejected.
-        2. **Reference tool:** Must compare against a **licensed VCDS** copy on the same car.
-        3. **Full session log (`.zip`):** Export from VAG Scope via the top-right **Protocol log** icon -> **Share** -> **Full log (zip)** and attach it below.
-        4. **Screenshots:** Attach **one screenshot per problem encountered**, plus the **VCDS equivalent screenshot** whenever applicable.
+        **Rules (1 issue per car):**
+        - **Adapter:** vGate or high-quality ELM327 / ELM329 only (no cheap clones).
+        - **VCDS:** Licensed VCDS copy required for comparison.
+        - **Files:** Attach the VAG Scope full log (`.zip`) + 1 screenshot per problem (with VCDS equivalent if applicable).
 
   - type: input
     id: vehicle
     attributes:
-      label: Vehicle (Make, Model, Year, Chassis Code, Engine/Gearbox)
-      description: "Example: VW Golf 4 1.8T (1J, 2002) or Audi A4 B8 2.0 TDI (8K, 2011, S-tronic)"
-      placeholder: "e.g. VW Golf 7 2.0 TDI (5G, 2016, DSG DQ250)"
-    validations:
-      required: true
-
-  - type: dropdown
-    id: protocol
-    attributes:
-      label: Vehicle Protocol / Era
-      options:
-        - K-Line (KWP1281 / KWP2000, ~1996-2005)
-        - CAN TP 2.0 (~2004-2010)
-        - Mixed TP 2.0 + 11-bit UDS (~2009-2014)
-        - 11-bit CAN UDS (~2012-2020)
-        - 11-bit & 29-bit CAN UDS / MQB-evo / MEB (2020+)
-        - Not sure
+      label: Car (Make, Model, Year, Chassis, Engine/Gearbox)
+      placeholder: "e.g. VW Golf 7 2.0 TDI (5G, 2016, DSG)"
     validations:
       required: true
 
   - type: input
     id: adapter
     attributes:
-      label: OBD Adapter (Exact Model & Bluetooth Mode)
-      description: Cheap ELM327 clones are not accepted. Note that experimental KWP1281 requires a vGate vLinker FS BT or MS BT.
-      placeholder: "e.g. vGate vLinker MC+ (BLE) / vLinker FS BT (Classic)"
-    validations:
-      required: true
-
-  - type: input
-    id: app_version
-    attributes:
-      label: VAG Scope Version & Phone Model / OS
-      placeholder: "e.g. VAG Scope 1.0.3 on Pixel 8 (Android 15)"
+      label: OBD Adapter
+      placeholder: "e.g. vGate vLinker MC+ / vLinker FS BT"
     validations:
       required: true
 
   - type: textarea
     id: findings
     attributes:
-      label: Test Summary & Comparison vs Licensed VCDS
-      description: List what worked cleanly and every discrepancy or problem compared to VCDS (missing modules, wrong fault code decoding, measuring block mismatch, mileage/VIN check, coding/adaptation, disconnects, etc.).
+      label: Summary vs VCDS
       placeholder: |
         - What worked:
         - Problems / differences vs VCDS:
-        - Steps to reproduce:
     validations:
       required: true
 
   - type: textarea
-    id: session_log
+    id: attachments
     attributes:
-      label: Full VAG Scope Session Log (.zip)
-      description: Drag and drop the full `.zip` exported from VAG Scope (top-right Protocol log icon -> Share -> Full log (zip)).
-      placeholder: "Drop your VAG Scope full session log .zip file here."
-    validations:
-      required: true
-
-  - type: textarea
-    id: screenshots
-    attributes:
-      label: Screenshots (One per Problem + VCDS Equivalent)
-      description: Drag and drop one VAG Scope screenshot for each problem encountered, paired with the matching VCDS screenshot when applicable.
-      placeholder: "Drop your VAG Scope and VCDS screenshots here."
+      label: Full VAG Scope Log (.zip) & Screenshots
+      description: "Drag and drop: (1) Full log .zip from Protocol log -> Share -> Full log (zip), and (2) 1 screenshot per problem (+ VCDS equivalent when applicable)."
+      placeholder: "Drop your .zip log and screenshots here."
     validations:
       required: true
 
   - type: checkboxes
     id: checklist
     attributes:
-      label: Pre-submission Checklist
-      description: All items are mandatory for a valid tester report.
+      label: Required Checklist
       options:
-        - label: I tested on a real VAG car with a vGate or high-quality ELM327 / ELM329 adapter (no cheap clone).
+        - label: Used a vGate or high-quality ELM327 / ELM329 adapter (no cheap clone).
           required: true
-        - label: I compared the output against a licensed VCDS copy on the same car.
+        - label: Compared against a licensed VCDS copy on the same car.
           required: true
-        - label: I attached the full VAG Scope session log (.zip from Protocol log -> Share -> Full log (zip)).
+        - label: Attached the VAG Scope full session log (.zip).
           required: true
-        - label: I attached one screenshot per problem encountered (with the VCDS equivalent when applicable).
+        - label: Attached 1 screenshot per problem (+ VCDS equivalent when applicable).
           required: true
